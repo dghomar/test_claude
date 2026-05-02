@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6feb" />
+  <title>Présences</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Présences</h1>
+    <nav class="tabs">
+      <button class="tab active" data-tab="today">Aujourd'hui</button>
+      <button class="tab" data-tab="history">Historique</button>
+      <button class="tab" data-tab="employees">Employés</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="date-row">
+        <button id="prev-day" class="icon-btn" aria-label="Jour précédent">‹</button>
+        <input type="date" id="current-date" />
+        <button id="next-day" class="icon-btn" aria-label="Jour suivant">›</button>
+      </div>
+      <div class="summary" id="summary"></div>
+      <ul id="employee-list" class="employee-list"></ul>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="filters">
+        <label>Du <input type="date" id="from-date" /></label>
+        <label>Au <input type="date" id="to-date" /></label>
+        <button id="export-csv" class="primary">Exporter CSV</button>
+      </div>
+      <div id="history-stats" class="stats"></div>
+      <div id="history-table-wrap"></div>
+    </section>
+
+    <!-- EMPLOYEES -->
+    <section id="tab-employees" class="tab-panel">
+      <div class="add-emp-row">
+        <input type="text" id="new-emp-name" placeholder="Nom de l'employé" maxlength="40" />
+        <button id="add-emp" class="primary">Ajouter</button>
+      </div>
+      <ul id="employee-admin-list" class="employee-list"></ul>
+      <div class="danger-zone">
+        <button id="reset-data" class="danger">Effacer toutes les données</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="status-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modal-title">Statut</h2>
+      <div class="status-grid">
+        <button class="status-choice" data-status="present">✅ Présent</button>
+        <button class="status-choice" data-status="absent">❌ Absent</button>
+        <button class="status-choice" data-status="sick">🤒 Maladie</button>
+        <button class="status-choice" data-status="leave">🏖️ Congé</button>
+        <button class="status-choice" data-status="remote">🏠 Télétravail</button>
+        <button class="status-choice" data-status="late">⏰ Retard</button>
+        <button class="status-choice clear" data-status="">↺ Effacer</button>
+      </div>
+      <label class="note-label">
+        Note (optionnelle)
+        <textarea id="modal-note" rows="2" maxlength="200" placeholder="Détails..."></textarea>
+      </label>
+      <div class="modal-actions">
+        <button id="modal-cancel">Annuler</button>
+        <button id="modal-save" class="primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
