@@ -278,22 +278,83 @@
   const todaySummary = document.getElementById('today-summary');
   const dateText = document.getElementById('date-text');
   const searchToday = document.getElementById('search-today');
+  const dayStrip = document.getElementById('day-strip');
+  const monthLabelEl = document.getElementById('day-nav-month');
+  const todayBtn = document.getElementById('today-btn');
+  const MONTH_FMT = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
 
   dateInput.value = todayISO();
   updateDateText();
+  buildDayStrip();
 
   function updateDateText() {
     dateText.textContent = cap(fmtDate(dateInput.value));
+    monthLabelEl.textContent = cap(MONTH_FMT.format(new Date(dateInput.value + 'T00:00:00')));
+    todayBtn.hidden = (dateInput.value === todayISO());
   }
 
-  dateInput.addEventListener('change', () => { updateDateText(); renderToday(); });
-  document.getElementById('prev-day').addEventListener('click', () => {
-    dateInput.value = shiftDate(dateInput.value, -1); updateDateText(); renderToday();
-  });
-  document.getElementById('next-day').addEventListener('click', () => {
-    dateInput.value = shiftDate(dateInput.value, 1); updateDateText(); renderToday();
-  });
+  function startOfWeek(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    const day = d.getDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    d.setDate(d.getDate() + diff);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function buildDayStrip() {
+    const selected = dateInput.value;
+    const weekStart = startOfWeek(selected);
+    const today = todayISO();
+    const selMonth = selected.slice(0, 7);
+    const dow = ['lun','mar','mer','jeu','ven','sam','dim'];
+    dayStrip.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+      const iso = shiftDate(weekStart, i);
+      const date = new Date(iso + 'T00:00:00');
+      const classes = ['day-cell'];
+      if (iso === today) classes.push('today');
+      if (iso === selected) classes.push('selected');
+      if (state.records[iso]) classes.push('has-data');
+      if (iso.slice(0, 7) !== selMonth) classes.push('other-month');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = classes.join(' ');
+      btn.dataset.date = iso;
+      btn.innerHTML = `<span class="dow">${dow[i]}</span><span class="num">${date.getDate()}</span>`;
+      btn.addEventListener('click', () => selectDate(iso));
+      dayStrip.appendChild(btn);
+    }
+  }
+
+  function selectDate(iso) {
+    dateInput.value = iso;
+    updateDateText();
+    buildDayStrip();
+    renderToday();
+  }
+
+  dateInput.addEventListener('change', () => selectDate(dateInput.value));
+  document.getElementById('prev-day').addEventListener('click', () => selectDate(shiftDate(dateInput.value, -1)));
+  document.getElementById('next-day').addEventListener('click', () => selectDate(shiftDate(dateInput.value, 1)));
+  document.getElementById('prev-week').addEventListener('click', () => selectDate(shiftDate(dateInput.value, -7)));
+  document.getElementById('next-week').addEventListener('click', () => selectDate(shiftDate(dateInput.value, 7)));
+  todayBtn.addEventListener('click', () => selectDate(todayISO()));
   searchToday.addEventListener('input', renderToday);
+
+  // Swipe gestures on day strip
+  let touchStart = null;
+  dayStrip.addEventListener('touchstart', e => {
+    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  dayStrip.addEventListener('touchend', e => {
+    if (!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.x;
+    const dy = e.changedTouches[0].clientY - touchStart.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      selectDate(shiftDate(dateInput.value, dx < 0 ? 7 : -7));
+    }
+    touchStart = null;
+  }, { passive: true });
 
   function renderToday() {
     const date = dateInput.value;
@@ -377,6 +438,7 @@
       });
       toast(`${changed} statut${changed>1?'s':''} mis à jour`, 'success');
       renderToday();
+      buildDayStrip();
       renderDashboard();
     });
   });
@@ -431,6 +493,7 @@
     setRecord(modalCtx.date, modalCtx.id, modalCtx.status, document.getElementById('modal-note').value.trim());
     closeModal(statusModal);
     renderToday();
+    buildDayStrip();
     renderDashboard();
     toast('Statut enregistré', 'success');
   });
@@ -602,7 +665,7 @@
       }
       state = d;
       save(state);
-      renderDashboard(); renderToday(); renderTeam();
+      renderDashboard(); renderToday(); buildDayStrip(); renderTeam();
       toast('Sauvegarde restaurée', 'success');
     } catch (err) {
       toast('Fichier invalide', 'error');
@@ -614,7 +677,7 @@
     if (!confirm('Effacer TOUTES les données (employés et historique) ?')) return;
     localStorage.removeItem(STORAGE_KEY);
     state = loadData();
-    renderDashboard(); renderToday(); renderTeam();
+    renderDashboard(); renderToday(); buildDayStrip(); renderTeam();
     toast('Données effacées', 'success');
   });
 

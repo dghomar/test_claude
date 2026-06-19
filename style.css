@@ -292,24 +292,43 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   font-weight: 600;
 }
 
-/* ---------- Today: date bar ---------- */
-.date-bar {
+/* ---------- Today: day navigation ---------- */
+.day-nav {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+}
+
+.day-nav-head {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
 
-.date-display {
-  flex: 1;
+.month-btn {
   position: relative;
-  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  text-align: center;
+  color: var(--text);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
   cursor: pointer;
+  transition: border-color 0.15s;
 }
-.date-display input[type="date"] {
+.month-btn:hover { border-color: var(--primary); }
+.month-btn svg { width: 16px; height: 16px; color: var(--muted); }
+.month-btn input[type="date"] {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -318,11 +337,132 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   cursor: pointer;
   border: none;
   background: transparent;
+  padding: 0;
 }
-.date-text {
+
+.today-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.today-pill:hover { background: color-mix(in srgb, var(--primary) 18%, transparent); }
+.today-pill svg { width: 14px; height: 14px; }
+.today-pill[hidden] { display: none; }
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.week-nav .icon-btn {
+  width: 28px;
+  height: 56px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.week-nav .icon-btn:hover { color: var(--primary); background: var(--surface-2); }
+.week-nav .icon-btn svg { width: 16px; height: 16px; }
+
+.day-strip {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  touch-action: pan-y;
+}
+
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s var(--ease);
+  min-height: 54px;
+}
+
+.day-cell .dow {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.day-cell .num {
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.day-cell:hover { background: var(--surface-2); }
+.day-cell.other-month { opacity: 0.4; }
+.day-cell.today:not(.selected) .num { color: var(--primary); }
+.day-cell.today:not(.selected) .dow { color: var(--primary); }
+
+.day-cell.selected {
+  background: var(--gradient);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 6px 14px -4px var(--primary);
+}
+.day-cell.selected .dow,
+.day-cell.selected .num { color: white; }
+
+.day-cell.has-data::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.day-cell.selected.has-data::after { background: white; }
+
+.day-nav-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.day-nav-footer .date-text {
+  flex: 1;
+  text-align: center;
   font-weight: 600;
   font-size: 0.95rem;
+  letter-spacing: -0.01em;
 }
+
+.day-nav-footer .icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.day-nav-footer .icon-btn svg { width: 16px; height: 16px; }
 
 /* ---------- Search bar ---------- */
 .search-bar {

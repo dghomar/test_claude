@@ -97,17 +97,36 @@
 
       <!-- TODAY -->
       <section id="screen-today" class="screen">
-        <div class="date-bar">
-          <button class="icon-btn" id="prev-day" aria-label="Jour précédent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <div class="date-display">
-            <input type="date" id="current-date" />
-            <div class="date-text" id="date-text"></div>
+        <div class="day-nav">
+          <div class="day-nav-head">
+            <button class="month-btn" id="month-btn" type="button">
+              <span id="day-nav-month">—</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+              <input type="date" id="current-date" />
+            </button>
+            <button class="today-pill" id="today-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+              Aujourd'hui
+            </button>
           </div>
-          <button class="icon-btn" id="next-day" aria-label="Jour suivant">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
+          <div class="week-nav">
+            <button class="icon-btn ghost" id="prev-week" aria-label="Semaine précédente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="day-strip" id="day-strip"></div>
+            <button class="icon-btn ghost" id="next-week" aria-label="Semaine suivante">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="day-nav-footer">
+            <button class="icon-btn" id="prev-day" aria-label="Jour précédent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="date-text" id="date-text"></div>
+            <button class="icon-btn" id="next-day" aria-label="Jour suivant">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="search-bar">
