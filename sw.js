@@ -1,4 +1,4 @@
-const CACHE = 'presences-v1';
+const CACHE = 'attendly-v2';
 const ASSETS = [
   './',
   './index.html',
